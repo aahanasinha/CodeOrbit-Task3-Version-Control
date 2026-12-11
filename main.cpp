@@ -28,10 +28,13 @@ public:
     Manager() { ifstream in("students.txt"); Student s; while(in>>s.id>>quoted(s.name)>>s.marks) records.push_back(s); }
     void save() { ofstream out("students.txt"); for(const auto& s:records) out<<s.id<<' '<<quoted(s.name)<<' '<<setprecision(15)<<s.marks<<'\n'; out.close(); if(!out) cerr<<"Warning: could not save records.\n"; }
     void add() { int id=number<int>("ID: ",1,1000000000); if(findId(id)!=records.end()){cout<<"ID already exists.\n";return;} records.push_back({id,nameInput(),number<double>("Marks (0-100): ",0,100)}); save(); }
-    void show(const Student& s) { cout<<s.id<<" | "<<s.name<<" | "<<fixed<<setprecision(2)<<s.marks<<'\n'; }
+    // Grades use a simple project-defined scale.
+    string grade(double m) { return m>=90?"A+":m>=80?"A":m>=70?"B":m>=60?"C":m>=50?"D":"F"; }
+    void summary() { if(records.empty()){cout<<"No records.\n";return;} double total=0; int passed=0; for(const auto& s:records){total+=s.marks; if(s.marks>=50) ++passed;} cout<<"Students: "<<records.size()<<" | Average: "<<fixed<<setprecision(2)<<total/records.size()<<" | Passed: "<<passed<<" | Failed: "<<records.size()-passed<<'\n'; }
+    void show(const Student& s) { cout<<s.id<<" | "<<s.name<<" | "<<fixed<<setprecision(2)<<s.marks<<" | Grade: "<<grade(s.marks)<<'\n'; }
     void view() { if(records.empty()) cout<<"No records.\n"; for(const auto& s:records) show(s); }
     void search() { auto it=findId(number<int>("ID: ",1,1000000000)); if(it==records.end()) cout<<"Not found.\n"; else show(*it); }
     void update() { auto it=findId(number<int>("ID: ",1,1000000000)); if(it==records.end()){cout<<"Not found.\n";return;} it->name=nameInput(); it->marks=number<double>("Marks (0-100): ",0,100); save(); }
     void remove() { auto it=findId(number<int>("ID: ",1,1000000000)); if(it==records.end()){cout<<"Not found.\n";return;} if(line("Delete record? (y/n): ")=="y"){records.erase(it);save();} }
 };
-int main(){ Manager m; while(true){ cout<<"\n=== Student Record Manager ===\n1. Add\n2. View\n3. Search\n4. Update\n5. Delete\n0. Exit\n"; switch(number<int>("Choice: ",0,5)){case 1:m.add();break;case 2:m.view();break;case 3:m.search();break;case 4:m.update();break;case 5:m.remove();break;case 0:return 0;} } }
+int main(){ Manager m; while(true){ cout<<"\n=== Student Record Manager ===\n1. Add\n2. View\n3. Search\n4. Update\n5. Delete\n6. Performance summary\n0. Exit\n"; switch(number<int>("Choice: ",0,6)){case 1:m.add();break;case 2:m.view();break;case 3:m.search();break;case 4:m.update();break;case 5:m.remove();break;case 6:m.summary();break;case 0:return 0;} } }
