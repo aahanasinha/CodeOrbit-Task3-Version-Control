@@ -1,0 +1,4 @@
+students.txt
+*.exe
+/student_manager
+*.tmp
