@@ -37,7 +37,7 @@ git branch
 Add ID 101 with marks 85, view grade A, restart the application and search for ID 101, update marks to 95, view the summary, then delete the record. The project uses a simplified grading scale for demonstration, not an official institutional policy.
 
 ## Repository link
-Replace this line with your actual GitHub repository URL after creating the repository.
+https://github.com/aahanasinha/CodeOrbit-Task3-Version-Control.git
 
 ## Limitations
 Local single-user application; no authentication or database server. File storage is plain text and is not intended for confidential student information.
